@@ -2,3 +2,5 @@
 [hidden]{display:none!important}#login{max-width:580px;margin:36px auto}#login .form{flex-direction:column;align-items:stretch}#login .form label{width:100%}#identity{margin-right:auto}body.busy #workspace{pointer-events:none;opacity:.65}body.busy #nav{pointer-events:none;opacity:.65}
 
 #report-context{margin-bottom:10px}#report-context .context{margin:0;align-items:end}#report-context p{margin:8px 0}#report-context label{min-width:140px}#report-context select{width:auto}.context label select{max-width:300px}
+
+#view details{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px}#view details>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px}#view details>.card{margin-top:12px}#view td input[type=number]{width:135px;text-align:right;font-variant-numeric:tabular-nums}#view td:first-child{min-width:170px}#view .actions{align-items:end;margin:12px 0}#view .actions label{min-width:130px}#view .actions label input{width:200px}#view tbody tr:nth-child(even){background:var(--bg)}#view td{vertical-align:middle}#view .table-wrap{margin:12px 0}
