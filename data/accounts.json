@@ -1,0 +1,306 @@
+[
+  {
+    "id": "Revenue",
+    "code": "Revenue",
+    "name": "Total Third Party Revenue",
+    "group": "Revenue",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "RevenueIC",
+    "code": "RevenueIC",
+    "name": "Total Intercompany Revenue",
+    "group": "Revenue",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "COGSNet",
+    "code": "COGSNet",
+    "name": "Net COGS",
+    "group": "COGS",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "SalaryWages",
+    "code": "SalaryWages",
+    "name": "Salary and Wages",
+    "group": "Expense",
+    "behavior": "Fixed",
+    "active": true
+  },
+  {
+    "id": "OT",
+    "code": "OT",
+    "name": "Overtime",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "FringeBenefits",
+    "code": "FringeBenefits",
+    "name": "Fringe Benefits",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Advertising",
+    "code": "Advertising",
+    "name": "Advertising",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "AgentCommissions",
+    "code": "AgentCommissions",
+    "name": "Agent Commissions",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Amortization",
+    "code": "Amortization",
+    "name": "Amortization Expense",
+    "group": "Expense",
+    "behavior": "Fixed",
+    "active": true
+  },
+  {
+    "id": "BadDebt",
+    "code": "BadDebt",
+    "name": "Bad Debt Expense",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Communications",
+    "code": "Communications",
+    "name": "Communications",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "ContractLabor",
+    "code": "ContractLabor",
+    "name": "Contract Labor",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Depreciation",
+    "code": "Depreciation",
+    "name": "Depreciation",
+    "group": "Expense",
+    "behavior": "Fixed",
+    "active": true
+  },
+  {
+    "id": "CorpBonus",
+    "code": "CorpBonus",
+    "name": "Corporate Bonus",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "EmpExpenses",
+    "code": "EmpExpenses",
+    "name": "Employment Expenses",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Environmental",
+    "code": "Environmental",
+    "name": "Environmental",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Freight",
+    "code": "Freight",
+    "name": "Freight",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Fuels",
+    "code": "Fuels",
+    "name": "Fuels",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Insurance",
+    "code": "Insurance",
+    "name": "Insurance",
+    "group": "Expense",
+    "behavior": "Fixed",
+    "active": true
+  },
+  {
+    "id": "Inventory",
+    "code": "Inventory",
+    "name": "Inventory",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "IT",
+    "code": "IT",
+    "name": "Information Technology",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "LaborApplied",
+    "code": "LaborApplied",
+    "name": "Labor Applied",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Legal",
+    "code": "Legal",
+    "name": "Legal",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Materials",
+    "code": "Materials",
+    "name": "Materials",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "OfficeSupplies",
+    "code": "OfficeSupplies",
+    "name": "Office Supplies",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "OHApplied",
+    "code": "OHApplied",
+    "name": "Overhead Applied",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "OutsideServices",
+    "code": "OutsideServices",
+    "name": "Outside Services",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "PeriodCosts",
+    "code": "PeriodCosts",
+    "name": "Period Costs",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "RD",
+    "code": "RD",
+    "name": "Research and Development",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Rent",
+    "code": "Rent",
+    "name": "Rent",
+    "group": "Expense",
+    "behavior": "Fixed",
+    "active": true
+  },
+  {
+    "id": "MaintRepair",
+    "code": "MaintRepair",
+    "name": "Maintenance and Repair",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Supplies",
+    "code": "Supplies",
+    "name": "Supplies",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Tax",
+    "code": "Tax",
+    "name": "Tax",
+    "group": "Expense",
+    "behavior": "Fixed",
+    "active": true
+  },
+  {
+    "id": "TE",
+    "code": "TE",
+    "name": "Travel and Entertainment",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Utilities",
+    "code": "Utilities",
+    "name": "Utilities",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Variances",
+    "code": "Variances",
+    "name": "Variances",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Warranty",
+    "code": "Warranty",
+    "name": "Product Warranty Expense",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  },
+  {
+    "id": "Oth",
+    "code": "Oth",
+    "name": "Other",
+    "group": "Expense",
+    "behavior": "Variable",
+    "active": true
+  }
+]
