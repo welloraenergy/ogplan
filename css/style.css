@@ -12,3 +12,5 @@
 #view .group-entry-form{grid-template-columns:minmax(130px,1fr) 100px minmax(100px,160px) auto}#view .group-entry-form select{width:100%}@media(max-width:600px){#view .group-entry-form{grid-template-columns:1fr}}
 
 #ims-global{margin:8px 0;padding:10px 12px}#ims-global .actions{align-items:center;flex-wrap:wrap;margin:0}#ims-status{font-size:.85rem;color:var(--muted);flex:1;min-width:180px}
+
+#view .pnl-table td:not(:first-child),#view .pnl-table th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#view .pnl-table td:first-child,#view .pnl-table th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}#view .pnl-table tr:has(td:first-child) td:first-child{font-weight:600}#view .pnl-table tbody tr:last-child td{border-top:2px solid var(--line)}
