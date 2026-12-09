@@ -1,4 +1,4 @@
-import {sources,auth,db,browserLocalPersistence,setPersistence,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,doc,getDocFromServer,collection,getDocsFromServer,runTransaction,serverTimestamp} from './firebase-config.js?v=20261209-edit-remove';
+import {sources,auth,db,browserLocalPersistence,setPersistence,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,doc,getDocFromServer,collection,getDocsFromServer,runTransaction,serverTimestamp} from './firebase-config.js?v=20261209-standard-entries';
 'use strict';
 const $=id=>document.getElementById(id);
 const state={page:'Dashboard',setting:'accounts',businessId:'',year:new Date().getFullYear(),month:new Date().getMonth()+1,type:'Actual',accounts:[],businesses:[],companies:[],services:[],products:[],projects:[],locations:[],currencies:[{id:'USD',name:'USD',active:true},{id:'MYR',name:'MYR',active:true}],entries:[],editMaster:null,editEntry:null};
@@ -46,7 +46,6 @@ function entryPage(view){
  if(type==='Actual'&&currency!==baseCurrency)a.append(el('p','Manual entries use '+baseCurrency+'. Switch source currency to '+baseCurrency+' to add or edit manual amounts. IMS entries can be edited in '+currency+'.','muted'));
  if(type==='Actual'&&active('businesses').length>1&&imsBusinessId!==scope&&canEdit)a.append(button('Assign IMS to this business',()=>{if(confirm('Assign the IMS source to '+business().name+' for this session?')){imsBusinessId=scope;render()}},'primary'));
  const list=el('div'),top=el('div','','grid'),open=new Set(),drafts=new Map();
- const refresh=()=>{draw()};
  async function saveRecord(record){if(await persist('entries/'+record.id,record)){state.entries=state.entries.filter(e=>e.id!==record.id);if(!record.archived)state.entries.push(record);return true}return false}
  function draw(){
  const model=currentReport({currency}),summary=model.management[type].monthly[m-1],live=type==='Actual'?model.liveRows.filter(x=>x.month===m):[],shown=type==='Actual'?currentReport().effective.filter(x=>x.month===m&&!live.some(y=>y.key===x.key)):[],saved=period().filter(x=>x.type===type&&x.month===m&&(currency===baseCurrency||x.source==='IMS'&&x.sourceRef.startsWith('currency:'+currency+':'))&&!live.some(y=>y.correction?.id===x.id));
@@ -59,39 +58,42 @@ function entryPage(view){
  for(const acc of matches){
  const entries=saved.filter(x=>x.accountId===acc.id),ims=[...live,...shown].filter(x=>x.accountId===acc.id),group=summary.groups[acc.id],panel=el('details','','account-group');
  panel.open=open.has(acc.id)||!!query;panel.ontoggle=()=>{if(panel.open)open.add(acc.id);else open.delete(acc.id)};
- const header=el('summary'),title=el('span',acc.name),value=el('strong',amount(group?.total));header.append(title,el('small',(entries.length+ims.length)+' entries'),value);panel.append(header);
+ const header=el('summary'),title=el('span',acc.name),value=el('strong',amount(group?.total));header.append(title,el('small',(group?.count||0)+' entries'),value);panel.append(header);
  const body=el('div','','group-body');
  function editAmount(actions,record,original,display,source){
  const form=el('form','','form'),n=input(record.reason||''),v=input(String(display??''),'number');v.step='0.01';v.required=true;n.required=source;
  form.append(field(source?'Reason':'Description',n),field('Amount',v));const submit=el('button','Save','primary');submit.type='submit';form.append(submit,button('Cancel',()=>form.remove()));
- form.onsubmit=async ev=>{ev.preventDefault();if(busy||!editable(type)||!v.checkValidity()||!Number.isFinite(Number(v.value)))return;const next={...record,adjusted:Number(v.value),reason:n.value.trim()};if(next.retrieved!=null&&next.adjusted!==next.retrieved&&!next.reason)return notice('Correction reason is required.');if(await saveRecord(next)){open.add(acc.id);refresh();notice('Entry updated.')}};
+ form.onsubmit=async ev=>{ev.preventDefault();if(busy||!editable(type)||!v.checkValidity()||!Number.isFinite(Number(v.value)))return;const next={...record,adjusted:Number(v.value),reason:n.value.trim()};if(next.retrieved!=null&&next.adjusted!==next.retrieved&&!next.reason)return notice('Correction reason is required.');if(await saveRecord(next)){open.add(acc.id);draw();notice('Entry updated.')}};
  actions.replaceChildren(form)
  }
  const rows=[];
- for(const x of ims){
- const included=live.some(y=>y.key===x.key),actions=el('div','','actions'),c=x.correction;
+ for(const x of [...ims,...entries]){
+ const pulled=!!x.liveIMS,included=!pulled||live.some(y=>y.key===x.key),actions=el('div','','actions'),c=pulled?x.correction:null;
+ const record=pulled?(c?{...c}:{id:'ims-correction-'+encodeURIComponent(JSON.stringify([scope,x.localRef,year,m])),businessId:scope,year,month:m,type:'Actual',accountId:acc.id,companyId:'',serviceId:'',projectId:'',source:'IMS',sourceRef:x.localRef,retrieved:x.original,adjusted:null,reason:''}):{...x};
+ if(pulled){delete record.amount;delete record.side;delete record.group}
+ const display=pulled?x.amount:final(x),original=pulled?x.original:x.retrieved,removed=pulled&&x.removed;
  if(canEdit&&included&&!x.correctionConflict){
- const record=c?{...c}:{id:'ims-correction-'+encodeURIComponent(JSON.stringify([scope,x.localRef,year,m])),businessId:scope,year,month:m,type:'Actual',accountId:acc.id,companyId:'',serviceId:'',projectId:'',source:'IMS',sourceRef:x.localRef,retrieved:x.original,adjusted:null,reason:''};
- delete record.amount;delete record.side;delete record.group;
- if(!x.removed)actions.append(button('Edit',()=>editAmount(actions,record,x.original,x.amount,true)),button('Remove',async()=>{if(!confirm('Exclude this entry from OG Plan only? IMS will not change.'))return;if(await saveRecord({...record,adjusted:null,reason:'[OGPLAN EXCLUDED]'})){open.add(acc.id);refresh();notice('IMS entry removed from OG Plan totals.')}}));
- if(x.removed)actions.append(button('Restore',async()=>{if(await saveRecord({...record,adjusted:null,reason:'Restored to live IMS amount'})){open.add(acc.id);refresh();notice('IMS entry restored.')}}));
- if(!x.removed&&c&&c.adjusted!=null)actions.append(button('Reset',async()=>{if(!confirm('Use the current IMS amount again?'))return;if(await saveRecord({...record,adjusted:null,reason:'Reset to live IMS amount'})){open.add(acc.id);refresh();notice('Correction reset.')}}));
+ if(!removed){
+ actions.append(button('Edit',()=>editAmount(actions,record,original,display,record.source!=='Manual')),button('Remove',async()=>{
+ if(!confirm(pulled?'Remove this entry from OG Plan only?':'Archive this entry?'))return;
+ const next=pulled?{...record,adjusted:null,reason:'[OGPLAN EXCLUDED]'}:{...record,archived:true};
+ if(await saveRecord(next)){open.add(acc.id);draw();notice('Entry removed. Group total updated.')}
+ }));
+ }else actions.append(button('Restore',async()=>{if(await saveRecord({...record,adjusted:null,reason:'Restored to live IMS amount'})){open.add(acc.id);draw();notice('Entry restored.')}}));
+ if(pulled&&!removed&&c&&c.adjusted!=null)actions.append(button('Reset',async()=>{if(confirm('Use the current IMS amount again?')&&await saveRecord({...record,adjusted:null,reason:'Reset to live IMS amount'})){open.add(acc.id);draw();notice('Entry reset.')}}));
  }
  if(!included)actions.append(el('small','Assign IMS source to this business to edit','muted'));
  if(x.correctionConflict)actions.append(el('small','Conflicting saved corrections','muted'));
- rows.push([[x.reference,x.company].filter(Boolean).join(' · '),'IMS '+x.documentKind,x.currency+' '+amount(x.original),x.removed?'Removed':x.currency+' '+amount(x.amount),actions]);
- }
- for(const x of entries){
- const actions=el('div','','actions');
- if(canEdit){actions.append(button('Edit',()=>editAmount(actions,x,x.retrieved,final(x),x.source!=='Manual')),button('Remove',async()=>{if(confirm('Archive this entry?')&&await saveRecord({...x,archived:true})){open.add(acc.id);refresh();notice('Entry archived.')}}))}
- rows.push([[x.reason||'Lump sum',x.companyId?name('companies',x.companyId):''].filter(Boolean).join(' · '),x.source+(type==='Actual'&&x.source==='IMS'?' · excluded from current basis':''),amount(x.retrieved),amount(final(x)),actions]);
+ const description=pulled?[x.reference,x.company].filter(Boolean).join(' · '):[x.reason||'Lump sum',x.companyId?name('companies',x.companyId):''].filter(Boolean).join(' · ');
+ const source=pulled?'IMS '+x.documentKind:x.source+(type==='Actual'&&x.source==='IMS'?' · excluded from current basis':'');
+ rows.push([description,source,amount(original),removed?'Removed':amount(display),actions]);
  }
  if(rows.length)body.append(table(['Description / reference','Source','Original','Final amount','Actions'],rows));
  const d=drafts.get(acc.id)||{description:'',value:''},description=input(d.description),v=input(d.value,'number');v.step='0.01';description.placeholder='Description';v.placeholder='0.00';
  const remember=()=>drafts.set(acc.id,{description:description.value,value:v.value});description.oninput=v.oninput=remember;
  if(canEdit&&acc.active&&currency===baseCurrency){
  const f=el('form','','group-entry-form');f.append(field('Description',description),field('Amount',v));v.required=true;const submit=el('button','Add entry','primary');submit.type='submit';f.append(submit);
- f.onsubmit=async ev=>{ev.preventDefault();if(busy||!editable(type)||!v.checkValidity()||!Number.isFinite(Number(v.value)))return;const x={id:id(),businessId:scope,year,month:m,type,accountId:acc.id,companyId:'',serviceId:'',projectId:'',source:'Manual',sourceRef:'',retrieved:null,adjusted:Number(v.value),reason:description.value.trim()};if(await saveRecord(x)){drafts.delete(acc.id);open.add(acc.id);refresh();notice('Entry saved. Group total updated.')}};body.append(f)
+ f.onsubmit=async ev=>{ev.preventDefault();if(busy||!editable(type)||!v.checkValidity()||!Number.isFinite(Number(v.value)))return;const x={id:id(),businessId:scope,year,month:m,type,accountId:acc.id,companyId:'',serviceId:'',projectId:'',source:'Manual',sourceRef:'',retrieved:null,adjusted:Number(v.value),reason:description.value.trim()};if(await saveRecord(x)){drafts.delete(acc.id);open.add(acc.id);draw();notice('Entry saved. Group total updated.')}};body.append(f)
  }else if(!rows.length)body.append(el('p','No entries.','muted'));
  panel.append(body);list.append(panel);
  }
@@ -171,8 +173,8 @@ function renderReportContext(){
  const a=$('report-context');a.replaceChildren();
  const controls=el('div','','context');const basis=select([['INV','Invoice (INV)'],['PO','Purchase order (PO)']],reportBasis);basis.onchange=()=>{reportBasis=basis.value;render()};
  const rows=currentReport().usable,currencies=[...new Set(rows.map(x=>x.currency).filter(Boolean))].sort(),preferred=name('currencies',business()?.currency);
- if(!reportCurrency||!currencies.includes(reportCurrency))reportCurrency=currencies.includes(preferred)?preferred:currencies[0]||((preferred!=='—')?preferred:'');
- const currency=select([...new Set([reportCurrency,...currencies].filter(Boolean))].map(c=>[c,c]),reportCurrency);currency.onchange=()=>{reportCurrency=currency.value;render()};
+ if(!reportCurrency||(!currencies.includes(reportCurrency)&&reportCurrency!==preferred))reportCurrency=currencies.includes(preferred)?preferred:currencies[0]||((preferred!=='—')?preferred:'');
+ const currency=select([...new Set([reportCurrency,preferred,...currencies].filter(x=>x&&x!=='—'))].map(c=>[c,c]),reportCurrency);currency.onchange=()=>{reportCurrency=currency.value;render()};
  controls.append(field('Financial report basis',basis),field('Source currency',currency));if(active('businesses').length>1){const assigned=select([['','Unassigned IMS source'],...active('businesses').map(b=>[b.id,b.name])],imsBusinessId);assigned.onchange=()=>{imsBusinessId=assigned.value;render()};controls.append(field('IMS source belongs to',assigned))}if(editable('Forecast'))controls.append(button(sourcePulling?'Retrieving…':'Connect / refresh IMS',()=>pullSource('IMS'),'primary'));a.append(controls);
  const count=rows.filter(x=>x.documentKind===reportBasis).length;
  a.append(el('p',(sourceErrors.get('IMS')||'IMS not retrieved in this session.')+' · '+count+' '+reportBasis+' records · source-wide, not allocated to a business.','muted'));
