@@ -10,3 +10,5 @@
 #view .group-body{padding:10px 12px}#view .group-entry-form{grid-template-columns:minmax(140px,1fr) minmax(110px,180px) auto;gap:10px;margin:0}#view .group-entry-form label{margin:0}#view .group-entry-form input{width:100%}#view .group-entry-form button{white-space:nowrap}#view .group-body>.table-wrap{margin:0 0 10px}#view details.account-group>summary{padding:9px 12px}#view details.account-group{margin:4px 0}@media(max-width:600px){#view .group-entry-form{grid-template-columns:1fr}#view .group-entry-form button{justify-self:start}}
 
 #view .group-entry-form{grid-template-columns:minmax(130px,1fr) 100px minmax(100px,160px) auto}#view .group-entry-form select{width:100%}@media(max-width:600px){#view .group-entry-form{grid-template-columns:1fr}}
+
+#ims-global{margin:8px 0;padding:10px 12px}#ims-global .actions{align-items:center;flex-wrap:wrap;margin:0}#ims-status{font-size:.85rem;color:var(--muted);flex:1;min-width:180px}
