@@ -6,3 +6,5 @@ const app=initializeApp(firebaseConfig);
 export const auth=getAuth(app);
 export const db=initializeFirestore(app,{localCache:memoryLocalCache()});
 export {inMemoryPersistence,setPersistence,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,doc,getDocFromServer,collection,getDocsFromServer,runTransaction,serverTimestamp};
+
+export const sources=Object.fromEntries(Object.entries({"IMS":{"apiKey":"AIzaSyBb2BrGjHIzOnds-f-LtmsW0WocOh9SxEk","authDomain":"imssystem-38c4f.firebaseapp.com","projectId":"imssystem-38c4f","appId":"1:1002447791463:web:e8f353def694c7d9013bc2"},"DocSystem":{"apiKey":"AIzaSyDPIAoqy9mbWU-4M4kPK9mfSjtVSSA2gI8","authDomain":"docsystem-c29ec.firebaseapp.com","projectId":"docsystem-c29ec","appId":"1:25451628479:web:ec00096fc84d744c48c30a"}}).map(([name,config])=>{const app=initializeApp(config,'source-'+name);return [name,{auth:getAuth(app),db:initializeFirestore(app,{localCache:memoryLocalCache()})}]}));
