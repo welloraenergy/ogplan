@@ -14,3 +14,5 @@
 #ims-global{margin:8px 0;padding:10px 12px}#ims-global .actions{align-items:center;flex-wrap:wrap;margin:0}#ims-status{font-size:.85rem;color:var(--muted);flex:1;min-width:180px}
 
 #view .pnl-table td:not(:first-child),#view .pnl-table th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#view .pnl-table td:first-child,#view .pnl-table th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}#view .pnl-table tr:has(td:first-child) td:first-child{font-weight:600}#view .pnl-table tbody tr:last-child td{border-top:2px solid var(--line)}
+
+#view .annual-account th,#view .annual-account td{text-align:right;white-space:nowrap;min-width:85px;font-variant-numeric:tabular-nums}#view .annual-account th:first-child,#view .annual-account td:first-child{min-width:85px}#view .annual-account th:last-child,#view .annual-account td:last-child{font-weight:700;border-left:1px solid var(--line)}#view .group-entry-form.annual-entry-form{grid-template-columns:90px minmax(130px,1fr) 100px minmax(100px,160px) auto}@media(max-width:700px){#view .group-entry-form.annual-entry-form{grid-template-columns:1fr}}
